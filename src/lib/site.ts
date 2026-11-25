@@ -109,19 +109,19 @@ mise run sqlc`
 		description:
 			'One Go SDK for eSewa, Khalti, ConnectIPS and FonePay behind a single interface. It does the HMAC and RSA signing each provider asks for.',
 		summary:
-			'One Go SDK for eSewa, Khalti, ConnectIPS and FonePay behind a single interface. It does the HMAC-SHA256, HMAC-SHA512 and RSA-SHA256 signing each provider asks for, on the standard library plus golang.org/x/crypto for ConnectIPS.',
+			'One Go SDK for eSewa, Khalti, ConnectIPS and FonePay behind a single interface. It does the HMAC-SHA256, HMAC-SHA512 and RSA-SHA256 signing each provider asks for, on the Go standard library only. A payments package keeps payment records and finds payments the customer never came back for. ConnectIPS is experimental: it has not run against NCHL’s system.',
 		proves:
-			'Each of the four providers signs and verifies differently. All of that sits behind one typed interface, with the amount check built in.',
+			'Each of the four providers signs and verifies differently. All of that sits behind one typed interface, with the amount and order ID checks built in.',
 		start: {
 			heading: 'Install',
-			command: 'go get github.com/voidarchive/nepal-payment-go'
+			command: 'go get github.com/voidarchive/nepal-payment-go/v2'
 		},
 		example: {
 			caption:
 				'Start an eSewa payment in the sandbox, then verify the callback. The other three providers use the same two calls.',
 			code: `import (
-	"github.com/voidarchive/nepal-payment-go/core"
-	"github.com/voidarchive/nepal-payment-go/providers/esewa"
+	"github.com/voidarchive/nepal-payment-go/v2/core"
+	"github.com/voidarchive/nepal-payment-go/v2/providers/esewa"
 )
 
 provider, _ := esewa.New(esewa.Config{
@@ -131,18 +131,22 @@ provider, _ := esewa.New(esewa.Config{
 })
 
 resp, _ := provider.InitiatePayment(ctx, &core.PaymentRequest{
-	Amount:      100,
+	Amount:      10000, // in paisa (NPR 100)
 	OrderID:     "ORDER-123",
 	CallbackURL: "https://yoursite.com/callback",
 })
 // eSewa is a form POST: render resp.FormFields, post to resp.TargetURL
 
 result, err := provider.VerifyPayment(ctx, &core.VerifyRequest{
-	EncodedParams:  callbackParams,
-	ExpectedAmount: 100,
+	EncodedParams:   callbackParams,
+	OriginalOrderID: "ORDER-123", // a callback for another order is rejected
+	ExpectedAmount:  10000,
 })
 if errors.Is(err, core.ErrAmountMismatch) {
 	// someone changed the amount
+}
+if err != nil {
+	return err
 }
 if result.Success {
 	fmt.Println("paid:", result.TransactionID)
@@ -152,11 +156,15 @@ if result.Success {
 			{ label: 'Source on GitHub', href: 'https://github.com/voidarchive/nepal-payment-go' },
 			{
 				label: 'API docs on pkg.go.dev',
-				href: 'https://pkg.go.dev/github.com/voidarchive/nepal-payment-go'
+				href: 'https://pkg.go.dev/github.com/voidarchive/nepal-payment-go/v2'
 			},
 			{
 				label: 'Write-up: Building a Unified Payment SDK for Nepal in Go',
 				href: '/blog/building-nepal-payment-sdk-go'
+			},
+			{
+				label: 'Write-up: I Audited My Own Payment SDK. It Accepted Forged Callbacks.',
+				href: '/blog/nepal-payment-go-v2-audit-threat-model'
 			}
 		],
 		runs: {
@@ -175,7 +183,7 @@ if result.Success {
 					steps: [
 						{ name: 'Provider', detail: 'Calls your callback URL' },
 						{ name: 'Your handler', detail: 'Passes the query params on' },
-						{ name: 'VerifyPayment', detail: 'Checks signature and amount' },
+						{ name: 'VerifyPayment', detail: 'Checks signature, amount and order ID' },
 						{ name: 'Result', detail: 'Success and a transaction ID' }
 					]
 				}

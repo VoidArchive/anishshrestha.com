@@ -9,6 +9,8 @@ series: 'system-design'
 project: 'nepal-payment-go'
 ---
 
+Update, 25 November 2026: this post describes v1, and v1 accepts forged callbacks. Install v2 with `go get github.com/voidarchive/nepal-payment-go/v2`. [The v2 post](/blog/nepal-payment-go-v2-audit-threat-model) has the details.
+
 Integrating payment gateways in Nepal is painful because each provider has its own authentication scheme, callback format, and quirks. eSewa wants Form POST with HMAC-SHA256. Khalti uses API keys with JSON. ConnectIPS requires RSA-signed certificates. FonePay has HMAC-SHA512.
 
 I built nepal-payment-go to deal with that. It is a single Go SDK with one interface for all major Nepali payment providers.
