@@ -279,21 +279,108 @@ func main() {
 		}
 	},
 	{
-		// TODO(anish): everything on this entry is a placeholder. Replace summary, proves, start, links, runs and devlog.
 		slug: 'kursi-fighter',
 		name: 'Kursi Fighter',
-		kind: 'Game · in progress',
+		kind: 'Online fighting game',
 		description:
-			'Kursi Fighter is a game I am building. It is not playable yet. The link goes up with the first build.',
-		summary: 'Kursi Fighter is a game I am building. It is not playable yet.',
-		proves: 'Nothing to show yet.',
+			'A one-on-one fighting game for the browser, built for phones. Online Fights are peer-to-peer with rollback netcode, on Cloudflare’s Free plan.',
+		summary:
+			'Kursi Fighter is a one-on-one fighting game for the browser, built for phones. You fight the computer offline, or a friend or a stranger online. The fighters are caricatures of Nepali politicians.',
+		proves:
+			'Two phones run the same Fight and send each other only their inputs. I replaced input delay with rollback after a 200 ms round trip on mobile data put a button and its move 8 frames apart, and I wrote each decision down.',
 		start: {
 			heading: 'Play',
-			note: 'Not playable yet. The link goes up with the first build.'
+			href: 'https://kursi.anishshrestha.com',
+			label: 'kursi.anishshrestha.com',
+			note: 'No account needed. Best on a phone held sideways.'
 		},
-		links: [],
-		runs: { chains: [], hosting: [] },
-		devlog: []
+		links: [
+			{ label: 'Live game', href: 'https://kursi.anishshrestha.com' },
+			{
+				label: 'Write-up: an online fighting game that costs nothing to run',
+				href: '/blog/kursi-fighter-rollback-netcode-cloudflare-free-plan'
+			}
+		],
+		runs: {
+			chains: [
+				{
+					label: 'An online Fight',
+					steps: [
+						{ name: 'Two players', detail: 'An invite link, or the queue for a stranger' },
+						{ name: 'Worker', detail: 'Limits how often a visitor makes or joins a Fight' },
+						{
+							name: 'Fight room',
+							detail: 'One Durable Object per Fight introduces the two games, then sleeps'
+						},
+						{
+							name: 'WebRTC',
+							detail: 'Inputs go straight between the two phones, with a TURN relay as fallback'
+						},
+						{
+							name: 'Simulation',
+							detail:
+								'Both games step the same Fight at 60 Hz and compare checksums every 60 frames'
+						}
+					]
+				},
+				{
+					label: 'A result being stored',
+					steps: [
+						{ name: 'Both games', detail: 'Each reports the result, from confirmed frames only' },
+						{ name: 'Worker', detail: 'Stores the Fight only when the two reports match' },
+						{ name: 'D1', detail: 'Players and finished Fights' }
+					]
+				}
+			],
+			hosting: [
+				{
+					where: 'Game',
+					what: 'Static assets on Cloudflare Workers, installable as a PWA. The offline game keeps working if online play reaches a limit.'
+				},
+				{
+					where: 'Online play',
+					what: 'One Worker, a Durable Object per Fight and one for the queue, all inside Cloudflare’s Free plan. No server runs or watches a Fight.'
+				},
+				{
+					where: 'Data',
+					what: 'Cloudflare D1: players, Ratings and the Fights both games agreed on.'
+				},
+				{
+					where: 'Sign-in',
+					what: 'Google, and only for Ranked Fights and a kept record. A guest can play the computer and a friend.'
+				}
+			]
+		},
+		devlog: [
+			{
+				date: '2026-11-28',
+				text: 'Votes, earned in every Fight played to its end, unlock new Fighters and Arenas, first Janakpur. An open game now loads a new build by itself on Home, never during a Fight.'
+			},
+			{
+				date: '2026-11-27',
+				text: 'Moved to kursi.anishshrestha.com. Two more Arenas, Singha Durbar and Maitighar. Online players each pick an Arena, and a coin toss decides between two different picks.'
+			},
+			{
+				date: '2026-11-26',
+				text: 'Ranked Fights: a ranked queue, Elo Ratings, forfeits and hidden picks, with a Leaderboard of the top 100. New painted screens.'
+			},
+			{
+				date: '2026-11-24',
+				text: 'A third fighter, a queue that pairs two players who are searching, and wins and losses for signed-in players.'
+			},
+			{
+				date: '2026-11-23',
+				text: 'Replaced input delay with rollback netcode. A Fight now carries on after a page reload and through a change of network.'
+			},
+			{
+				date: '2026-11-20',
+				text: 'Online play: two games linked over WebRTC, one room per Fight, started from an invite link.'
+			},
+			{
+				date: '2026-11-11',
+				text: 'First build: a fixed-step simulation with no browser code in it, a Three.js renderer, and a PWA on Cloudflare Workers.'
+			}
+		]
 	}
 ];
 

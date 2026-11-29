@@ -11,8 +11,7 @@
 <main class="page page-wide container">
 	<h1 class="page-title">Projects</h1>
 	<p class="dek">
-		Three things I built and keep running, one game in progress, and six smaller labs you can play
-		with in the browser.
+		Four things I built and keep running, and six smaller labs you can play with in the browser.
 	</p>
 
 	<ol class="ruled big">
