@@ -20,8 +20,8 @@
 	<h1 class="page-title">About</h1>
 	<div class="prose-block">
 		<p>
-			I’m Anish Shrestha, a Go backend developer in Kathmandu. I like the plumbing: APIs, payment
-			flows, and data that has to be right when it arrives.
+			Hi, I’m Anish. I’m a Go backend developer in Kathmandu, and I spend most of my time on the
+			parts of a product nobody sees: the APIs, the payment flows, and the market data behind them.
 		</p>
 		<p>
 			Most of what I’ve shipped is for Nepal’s financial systems. <a href="/projects/ntx">NTX</a> is
