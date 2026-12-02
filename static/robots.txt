@@ -1,43 +1,8 @@
+# Everything is open to every crawler, AI ones included
 User-agent: *
 Allow: /
 
-# Explicitly allow AI crawlers and search engines
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-# Sitemaps
 Sitemap: https://anishshrestha.com/sitemap.xml
 
-# LLMs.txt for AI agents
-# See: https://llmstxt.org
+# For AI agents, see https://llmstxt.org
 LLMs-Txt: https://anishshrestha.com/llms.txt
-
-# Specific allowances for important pages
-Allow: /blog/
-Allow: /projects/
-Allow: /labs/
-Allow: /labs/bagchal/
-Allow: /labs/dsa-visualizer/
-Allow: /labs/gameoflife/
-Allow: /labs/tictactoe/
-
-# Block any potential admin or private areas
-Disallow: /admin/
-Disallow: /.git/
-Disallow: /node_modules/
-Disallow: /src/
-
-# Crawl delay for politeness (lower for AI crawlers)
-Crawl-delay: 1 
