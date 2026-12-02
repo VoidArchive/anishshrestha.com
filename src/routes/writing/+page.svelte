@@ -7,26 +7,24 @@
 </script>
 
 <Seo
-	title="System Design | Anish Shrestha"
-	description="Anish Shrestha learns system design in public, each entry backed by a deployed project, plus posts on how the labs were built and what broke."
+	title="Writing | Anish Shrestha"
+	description="Writing by Anish Shrestha: system design entries, each backed by a deployed project, and posts on how the labs were built and what broke."
 />
 
 <main class="page page-wide container">
-	<h1 class="page-title">System design, learned in public</h1>
-	<div class="premise">
-		<p>
-			I’m a Go backend developer and I’m learning system design the slow way: by building things,
-			putting them online, and writing down what the design had to be.
-		</p>
-		<p>
-			An entry only goes up if there is a deployed project behind it, so every lesson links to
-			something you can open, install or read the source of. I work through these with AI as a pair
-			and I say so. Where I got it wrong first, that is in the entry too.
-		</p>
-	</div>
+	<h1 class="page-title">Writing</h1>
+	<p class="dek">
+		What I wrote down while building things. The system design entries come first, then everything
+		else.
+	</p>
 
-	<section class="section">
-		<h2>Entries, newest first</h2>
+	<section class="section" id="system-design">
+		<h2>System design</h2>
+		<p class="premise">
+			I’m still learning system design, by building things and putting them online. An entry only
+			goes up once a deployed project is behind it, so each one links to something you can open,
+			install or read the source of. Where I got it wrong first, that is in the entry too.
+		</p>
 		{#if data.entries.length > 0}
 			<ol class="entries" reversed>
 				{#each data.entries as entry (entry.slug)}
@@ -79,13 +77,11 @@
 
 <style>
 	.premise {
+		margin: 0 0 20px;
 		font-size: 19px;
 		line-height: 1.55;
 		max-width: 62ch;
 		text-wrap: pretty;
-	}
-	.premise p {
-		margin: 0 0 1em;
 	}
 	.entries {
 		list-style: none;

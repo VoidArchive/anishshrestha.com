@@ -10,27 +10,23 @@
 
 	let { data }: { data: PageData } = $props();
 
-	const proof = ['ntx', 'nepal-payment-go', 'kursi-fighter'].map((slug) =>
+	const proof = ['ntx', 'kursi-fighter', 'nepal-payment-go'].map((slug) =>
 		projects.find((p) => p.slug === slug)!
 	);
 </script>
 
 <Seo
-	title="Anish Shrestha | Software Developer"
-	description="Anish Shrestha, a Go backend developer learning system design in public. Each lesson is backed by a deployed project, like NTX or a payment SDK for Nepal."
+	title="Anish Shrestha | Software Engineer"
+	description="Anish Shrestha makes software and games: NTX for the Nepal Stock Exchange, Kursi Fighter, a payment SDK for Nepal, and six small labs that run in the browser."
 />
 
 <main class="home container">
 	<section class="opening">
 		<div class="lead">
-			<h1>Go backend developer, learning system design in public.</h1>
+			<h1>I make software and games.</h1>
 			<p class="dek">
-				I’m Anish Shrestha. I write backends in Go, and I’m learning system design by building
-				things. I only write a lesson up once the project behind it is deployed.
-			</p>
-			<p class="hire">
-				I take contract work on Go backends, Nepali payment gateways and NEPSE data.
-				<a href="/about">Work with me</a>.
+				I’m Anish Shrestha. NTX, Kursi Fighter and the rest of what I’ve made are below, with what I
+				wrote while making them.
 			</p>
 		</div>
 
@@ -81,7 +77,7 @@
 					</li>
 				{/each}
 			</ol>
-			<p class="more"><a href="/system-design">All entries</a></p>
+			<p class="more"><a href="/writing#system-design">All entries</a></p>
 		</section>
 	{/if}
 
@@ -160,17 +156,6 @@
 		max-width: 46ch;
 		margin: 0 0 20px;
 		text-wrap: pretty;
-	}
-	.hire {
-		font-style: italic;
-		font-size: 18px;
-		max-width: 46ch;
-		margin: 0;
-		text-wrap: pretty;
-	}
-	.hire a {
-		font-style: normal;
-		font-weight: 600;
 	}
 
 	.shot {

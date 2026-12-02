@@ -5,8 +5,8 @@
 	const links = [
 		// Labs live under Projects, so a lab page lights the Projects tab
 		{ href: '/projects', label: 'Projects', also: '/labs' },
-		// Posts live under System Design, so a post page lights the System Design tab
-		{ href: '/system-design', label: 'System Design', also: '/blog' },
+		// Posts live under Writing, so a post page lights the Writing tab
+		{ href: '/writing', label: 'Writing', also: '/blog' },
 		{ href: '/about', label: 'About' }
 	];
 	const current = (link: (typeof links)[number]) =>

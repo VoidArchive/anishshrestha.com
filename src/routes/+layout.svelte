@@ -39,7 +39,7 @@
 	<meta property="og:image" content="https://anishshrestha.com/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Anish Shrestha, software developer" />
+	<meta property="og:image:alt" content="Anish Shrestha, software engineer" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content="https://anishshrestha.com/og-image.png" />
 
@@ -49,9 +49,9 @@
 			"@context": "https://schema.org",
 			"@type": "Person",
 			"name": "Anish Shrestha",
-			"jobTitle": "Go Software Engineer",
+			"jobTitle": "Software Engineer",
 			"alternateName": ["Anish", "VoidArchive"],
-			"description": "Trusted Go (Golang) software engineer specializing in backend systems, SDK development, payment integrations, and distributed systems. Expert in building production-ready APIs, developer tools, and financial technology applications. Available for remote work worldwide.",
+			"description": "Software engineer in Kathmandu who makes software and games: NTX, a payment SDK for Nepal, a NEPSE client library and Kursi Fighter.",
 			"url": "https://anishshrestha.com",
 			"image": "https://anishshrestha.com/og-image.png",
 			"sameAs": ["https://github.com/VoidArchive", "https://linkedin.com/in/theinanish"],
@@ -63,74 +63,22 @@
 			},
 			"knowsAbout": [
 				"Go",
-				"Golang",
-				"Go Programming Language",
-				"Backend Development",
-				"SDK Development",
-				"API Development",
-				"Payment Gateway Integration",
-				"Financial Technology",
-				"Distributed Systems",
-				"Software Architecture",
-				"Full-Stack Development",
+				"ConnectRPC",
+				"Protobuf",
+				"REST",
+				"HMAC and RSA request signing",
+				"SQLite",
+				"PostgreSQL",
+				"sqlc",
 				"SvelteKit",
 				"TypeScript",
-				"Python",
-				"PostgreSQL",
+				"Tailwind",
 				"Docker",
-				"Linux",
-				"AWS",
-				"gRPC",
-				"Protocol Buffers",
-				"WebAssembly",
-				"REST APIs"
+				"Railway",
+				"Cloudflare Workers",
+				"Linux"
 			],
 			"knowsLanguage": ["en", "ne"],
-			"workLocation": {
-				"@type": "Place",
-				"name": "Remote / Kathmandu, Nepal"
-			},
-			"hasOccupation": {
-				"@type": "Occupation",
-				"name": "Go Software Engineer",
-				"description": "Specializes in Go backend development, SDK creation, and payment system integrations",
-				"occupationLocation": {
-					"@type": "Country",
-					"name": "Nepal"
-				},
-				"skills": [
-					"Go/Golang Development",
-					"Backend Engineering",
-					"SDK Development",
-					"Payment System Integration",
-					"API Design and Development",
-					"Distributed Systems",
-					"Software Architecture",
-					"Database Design",
-					"DevOps Practices",
-					"Technical Documentation"
-				]
-			},
-			"hasCredential": [
-				{
-					"@type": "EducationalOccupationalCredential",
-					"credentialCategory": "Professional Experience",
-					"name": "Go Backend Development",
-					"description": "Extensive experience building production Go applications including payment SDKs, API clients, and financial systems"
-				}
-			],
-			"makesOffer": {
-				"@type": "Offer",
-				"itemOffered": {
-					"@type": "Service",
-					"name": "Go Software Development Services",
-					"description": "Backend development, SDK creation, API development, and payment integrations using Go. Available for remote contract work and consulting.",
-					"provider": {
-						"@type": "Person",
-						"name": "Anish Shrestha"
-					}
-				}
-			},
 			"mainEntityOfPage": {
 				"@type": "WebPage",
 				"@id": "https://anishshrestha.com"
@@ -138,55 +86,21 @@
 		}
 	</script>
 
-	<!-- Work Samples Schema -->
+	<!-- Projects Schema -->
 	<script type="application/ld+json">
 		{
 			"@context": "https://schema.org",
 			"@type": "ItemList",
-			"name": "Go Projects by Anish Shrestha",
-			"description": "Open source Go projects demonstrating expertise in SDK development, API clients, and payment integrations",
+			"name": "Projects by Anish Shrestha",
+			"description": "Software and games Anish Shrestha has made and runs.",
 			"itemListElement": [
 				{
 					"@type": "ListItem",
 					"position": 1,
 					"item": {
-						"@type": "SoftwareSourceCode",
-						"name": "nepal-payment-go",
-						"description": "Unified payment SDK for Nepal in Go. Integrates eSewa, Khalti, ConnectIPS, and FonePay with a single interface. Handles HMAC-SHA256, HMAC-SHA512, and RSA-SHA256 signatures.",
-						"programmingLanguage": "Go",
-						"codeRepository": "https://github.com/voidarchive/nepal-payment-go",
-						"author": {
-							"@type": "Person",
-							"name": "Anish Shrestha",
-							"url": "https://anishshrestha.com"
-						},
-						"keywords": ["Go", "Golang", "Payment SDK", "eSewa", "Khalti", "Nepal", "Fintech"]
-					}
-				},
-				{
-					"@type": "ListItem",
-					"position": 2,
-					"item": {
-						"@type": "SoftwareSourceCode",
-						"name": "go-nepse",
-						"description": "Type-safe Go client for the NEPSE (Nepal Stock Exchange) API. Features automatic token handling via embedded WebAssembly, structured errors, retries, and clean modular design.",
-						"programmingLanguage": "Go",
-						"codeRepository": "https://github.com/voidarchive/go-nepse",
-						"author": {
-							"@type": "Person",
-							"name": "Anish Shrestha",
-							"url": "https://anishshrestha.com"
-						},
-						"keywords": ["Go", "Golang", "NEPSE", "Stock Market", "API Client", "Nepal", "Fintech"]
-					}
-				},
-				{
-					"@type": "ListItem",
-					"position": 3,
-					"item": {
 						"@type": "WebApplication",
 						"name": "NTX",
-						"description": "Financial research platform for Nepal Stock Exchange. Go backend with Protobuf APIs and SvelteKit frontend. Features real-time market data, company fundamentals, and portfolio tracking.",
+						"description": "A stock snapshot for the Nepal Stock Exchange: a screener with fundamental filters, company pages with the source beside every figure, and a market overview.",
 						"url": "https://ntx.anishshrestha.com",
 						"applicationCategory": "FinanceApplication",
 						"author": {
@@ -194,7 +108,57 @@
 							"name": "Anish Shrestha",
 							"url": "https://anishshrestha.com"
 						},
-						"keywords": ["Go", "Golang", "NEPSE", "Stock Market", "Financial Research", "Nepal"]
+						"keywords": ["Go", "NEPSE", "Stock Market", "Nepal"]
+					}
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"item": {
+						"@type": "SoftwareSourceCode",
+						"name": "nepal-payment-go",
+						"description": "One Go SDK for eSewa, Khalti, ConnectIPS and FonePay behind a single interface. It does the HMAC and RSA signing each provider asks for.",
+						"programmingLanguage": "Go",
+						"codeRepository": "https://github.com/voidarchive/nepal-payment-go",
+						"author": {
+							"@type": "Person",
+							"name": "Anish Shrestha",
+							"url": "https://anishshrestha.com"
+						},
+						"keywords": ["Go", "Payment SDK", "eSewa", "Khalti", "Nepal"]
+					}
+				},
+				{
+					"@type": "ListItem",
+					"position": 3,
+					"item": {
+						"@type": "SoftwareSourceCode",
+						"name": "go-nepse",
+						"description": "An unofficial, type-safe Go client for Nepal Stock Exchange market data: prices, floor sheets, market depth, indices and company fundamentals.",
+						"programmingLanguage": "Go",
+						"codeRepository": "https://github.com/voidarchive/go-nepse",
+						"author": {
+							"@type": "Person",
+							"name": "Anish Shrestha",
+							"url": "https://anishshrestha.com"
+						},
+						"keywords": ["Go", "NEPSE", "Stock Market", "API Client", "Nepal"]
+					}
+				},
+				{
+					"@type": "ListItem",
+					"position": 4,
+					"item": {
+						"@type": "VideoGame",
+						"name": "Kursi Fighter",
+						"description": "A one-on-one fighting game for the browser, built for phones. Online Fights are peer-to-peer with rollback netcode, on Cloudflare’s Free plan.",
+						"url": "https://kursi.anishshrestha.com",
+						"author": {
+							"@type": "Person",
+							"name": "Anish Shrestha",
+							"url": "https://anishshrestha.com"
+						},
+						"keywords": ["Fighting game", "Rollback netcode", "Browser game", "Nepal"]
 					}
 				}
 			]

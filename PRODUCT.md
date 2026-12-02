@@ -8,11 +8,11 @@ web
 
 ## Users
 
-In priority order (changed 2026-11-14):
+In priority order (changed 2026-12-02):
 
-1. A remote employer deciding in seconds whether the author can ship backend systems. Success: the role, three deployed proofs and a way to get in touch are on the first screen.
-2. Nepali companies needing payment or stock-data integrations. Success: they find the payment SDK and NEPSE work, how each runs, and the availability note on /about.
-3. Fellow developers reading the blog and playing the labs. Success: a lab that runs the moment it loads and a post that explains the engineering honestly.
+1. Other developers reading the writing and playing the labs. Success: a lab that runs the moment it loads and a post that explains the engineering honestly.
+2. The author, as a record of what he made and what he learned making it. Success: every project and entry matches what is deployed.
+3. Nepali companies needing payment or stock-data integrations. Success: they find the payment SDK and NEPSE work, how each runs, and the contract-work line under Contact on /about.
 
 ## Product Purpose
 
@@ -20,11 +20,11 @@ A personal site that is both a portfolio and a coding laboratory. It exists to s
 
 ## Positioning
 
-A Go backend developer learning system design in public with AI, with every lesson backed by a deployed project. Voice is casual, first person. Proof: NTX (live), nepal-payment-go, go-nepse, Kursi Fighter. The six labs are supporting evidence, shown after the projects.
+A software engineer who makes software and games; each system design entry is backed by a deployed project. Voice is casual, first person. Proof: NTX (live), nepal-payment-go, go-nepse, Kursi Fighter. The six labs are supporting evidence, shown after the projects.
 
 ## Operating Context
 
-- Routes: home, /projects (four projects, then six labs), /projects/<slug>, /labs/<name> (six labs; /labs redirects to /projects), /system-design (blog posts with `series: 'system-design'`), /blog, /about. Projects and labs are listed once in `src/lib/site.ts`.
+- Routes: home, /projects (four projects, then six labs), /projects/<slug>, /labs/<name> (six labs; /labs redirects to /projects), /writing (system design entries, the posts with `series: 'system-design'`, then the other posts; /system-design and /blog redirect to it), /blog/<slug>, /about. Projects and labs are listed once in `src/lib/site.ts`.
 - Labs are used in the browser, on desktop and phones, often for a few minutes at a time. Pathfinding and grid labs involve dragging and tapping cells.
 - Blog posts are long technical reads with Go and TypeScript code blocks, tables, and callouts linking to the related lab.
 - Dev: `pnpm dev`. Deploy: Cloudflare Workers via wrangler. Every page is prerendered; labs hydrate in the browser.

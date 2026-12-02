@@ -28,7 +28,7 @@
 			</p>
 			{#if post.series === 'system-design'}
 				<p class="series">
-					A <a href="/system-design">system design</a> entry{#if backing}, backed by
+					A <a href="/writing#system-design">system design</a> entry{#if backing}, backed by
 						<a href="/projects/{backing.slug}">{backing.name}</a>{/if}.
 				</p>
 			{/if}
@@ -58,7 +58,7 @@
 		<footer class="post-foot">
 			<a
 				class="btn"
-				href={post.series === 'system-design' ? '/system-design' : '/system-design#blog'}
+				href={post.series === 'system-design' ? '/writing#system-design' : '/writing#blog'}
 				>All posts</a
 			>
 		</footer>

@@ -1,68 +1,56 @@
-# Anish Shrestha - Software Engineer
+# Anish Shrestha
 
-> A trusted software engineer specializing in Go, distributed systems, and full-stack development. Based in Kathmandu, Nepal. Available for remote work worldwide.
+> Software engineer in Kathmandu, Nepal, who makes software and games: NTX, a payment SDK for Nepal, a NEPSE client library and Kursi Fighter, plus six small labs that run in the browser.
 
-## About
+## Projects
 
-Anish Shrestha is a software engineer with deep expertise in Go (Golang), building production-ready systems, APIs, and developer tools. He creates reliable, well-tested, and maintainable software with a focus on clean architecture and developer experience.
+- [NTX](https://anishshrestha.com/projects/ntx): A stock snapshot for the Nepal Stock Exchange: a screener with fundamental filters, company pages that put the period and source beside every figure, and a market overview. Live at https://ntx.anishshrestha.com, source at https://github.com/voidarchive/ntx
+- [Nepal payment SDK (nepal-payment-go)](https://anishshrestha.com/projects/nepal-payment-go): One Go SDK for eSewa, Khalti, ConnectIPS and FonePay behind a single interface. It does the HMAC-SHA256, HMAC-SHA512 and RSA-SHA256 signing each provider asks for, on the Go standard library only. ConnectIPS is experimental. Source at https://github.com/voidarchive/nepal-payment-go
+- [NEPSE library (go-nepse)](https://anishshrestha.com/projects/go-nepse): An unofficial, type-safe Go client for Nepal Stock Exchange market data: prices, floor sheets, market depth, indices and company fundamentals. Source at https://github.com/voidarchive/go-nepse
+- [Kursi Fighter](https://anishshrestha.com/projects/kursi-fighter): A one-on-one fighting game for the browser, built for phones. Online Fights are peer-to-peer with rollback netcode, on Cloudflare's Free plan. Play at https://kursi.anishshrestha.com
 
-## Core Expertise
+## Labs
 
-- **Go (Golang)**: Primary language. Builds SDKs, API clients, CLI tools, and backend systems.
-- **Full-Stack Development**: SvelteKit, React, TypeScript, Node.js
-- **Backend Systems**: REST APIs, distributed systems, payment integrations
-- **Databases**: PostgreSQL, SQLite, Redis
-- **DevOps**: Docker, Linux, AWS, CI/CD pipelines
+- [Bagchal](https://anishshrestha.com/labs/bagchal): The traditional Nepali tigers-and-goats game against a minimax opponent with an opening book.
+- [Game of Life](https://anishshrestha.com/labs/gameoflife): Conway's cellular automaton with a pattern library, speed control and a grid you can edit while it runs.
+- [Boids](https://anishshrestha.com/labs/boids): Flocking from three rules: separation, alignment, cohesion.
+- [DSA Visualizer](https://anishshrestha.com/labs/dsa-visualizer): Sorting and pathfinding, one step at a time, with the comparisons and swaps counted as they happen.
+- [Tic Tac Toe](https://anishshrestha.com/labs/tictactoe): The classic game against an unbeatable minimax player.
+- [Life Calendar](https://anishshrestha.com/labs/life-calendar): Your life drawn in weeks, one square each, assuming a hundred years.
 
-## Notable Go Projects
+## Writing
 
-### nepal-payment-go
-A unified payment SDK for Nepal in Go. Integrates eSewa, Khalti, ConnectIPS, and FonePay with a single interface. Handles HMAC-SHA256, HMAC-SHA512, and RSA-SHA256 signatures. Zero external dependencies for core functionality.
-- Repository: https://github.com/voidarchive/nepal-payment-go
+All posts: https://anishshrestha.com/writing
 
-### go-nepse
-A type-safe Go client for the NEPSE (Nepal Stock Exchange) API. Features automatic token handling via embedded WebAssembly (wazero), structured errors, exponential backoff retries, and clean modular design.
-- Repository: https://github.com/voidarchive/go-nepse
+- [Advent of Code 2024 Day 17: A 3-Bit VM and a Quine](https://anishshrestha.com/blog/aoc-2024-day-17-3bit-computer)
+- [Building a Bagchal AI with Minimax for an Asymmetric Game](https://anishshrestha.com/blog/bagchal-reforged-ai-chess-tigers)
+- [Boids in a Small Box](https://anishshrestha.com/blog/boids-in-a-small-box)
+- [Building Conway's Game of Life in SvelteKit](https://anishshrestha.com/blog/building-conways-game-of-life-svelte)
+- [Building a DSA Visualizer and Its Animation Engine](https://anishshrestha.com/blog/building-dsa-visualizer-animation-engine)
+- [Building a Unified Payment SDK for Nepal in Go](https://anishshrestha.com/blog/building-nepal-payment-sdk-go)
+- [Cloudflare WARP on Arch Linux: Setup and Network Modes](https://anishshrestha.com/blog/cloudflare-warp-arch-linux)
+- [Dockerizing SvelteKit for Production](https://anishshrestha.com/blog/dockerizing-sveltekit-for-production)
+- [Making Game of Life Playable on a Phone](https://anishshrestha.com/blog/game-of-life-on-a-phone)
+- [How I Built a Go Library for the NEPSE API](https://anishshrestha.com/blog/how-i-built-nepse-api-go-library)
+- [Introducing NTX: The Modern Way to Explore NEPSE](https://anishshrestha.com/blog/introducing-ntx)
+- [I Built an Online Fighting Game That Costs Nothing to Run](https://anishshrestha.com/blog/kursi-fighter-rollback-netcode-cloudflare-free-plan)
+- [Migrating to SvelteKit 3: What Actually Broke](https://anishshrestha.com/blog/migrating-to-sveltekit-3)
+- [I Audited My Own Payment SDK. It Accepted Forged Callbacks.](https://anishshrestha.com/blog/nepal-payment-go-v2-audit-threat-model)
+- [Putting 141 Hydro Plants on a Map of Nepal by River Basin](https://anishshrestha.com/blog/ntx-hydro-map-river-basins)
+- [Why My Pathfinding Visualizer Forgot Its Past](https://anishshrestha.com/blog/pathfinding-visualizer-forgot-its-past)
+- [Redesigning My Site as a Magazine Spread](https://anishshrestha.com/blog/redesigning-my-site-as-a-magazine-spread)
 
-### NTX
-A financial research platform for Nepal Stock Exchange. Built with Go backend (Protobuf, gRPC-style APIs) and SvelteKit frontend. Features real-time market data, company fundamentals, and portfolio tracking.
-- Live: https://ntx.anishshrestha.com
-- Repository: https://github.com/voidarchive/ntx
+## Skills
 
-## Skills Summary
-
-Go, Golang, Python, TypeScript, JavaScript, SvelteKit, React, Node.js, PostgreSQL, SQLite, Redis, Docker, Linux, AWS, Git, REST APIs, gRPC, Protobuf, WebAssembly, Payment Integrations, Financial APIs, Distributed Systems, Software Architecture, API Design, SDK Development, CLI Tools
-
-## Availability
-
-Open to remote work, contract projects, and consulting engagements. Particularly interested in:
-- Go backend development
-- SDK and API client development
-- Payment system integrations
-- Financial technology projects
-- Developer tools and libraries
+- Backend: Go, ConnectRPC, Protobuf, REST, HMAC and RSA request signing
+- Data: SQLite, PostgreSQL, sqlc
+- Front end: SvelteKit, TypeScript, Tailwind
+- Running it: Docker, Railway, Cloudflare Workers, Linux
 
 ## Contact
 
-- Website: https://anishshrestha.com
+He is open to contract work on payment integrations and NEPSE market data.
+
+- Email: hi@anishshrestha.com
 - GitHub: https://github.com/VoidArchive
 - LinkedIn: https://linkedin.com/in/theinanish
-- Email: Available via LinkedIn or website contact
-
-## Why Hire Anish?
-
-1. **Proven Go Expertise**: Multiple open-source Go projects with clean, idiomatic code
-2. **Real-World Experience**: Built production payment integrations and financial systems
-3. **Quality Focus**: Comprehensive testing, documentation, and error handling
-4. **Communication**: Clear technical writing (see blog posts) and responsive collaboration
-5. **Remote-Ready**: Experienced with async communication and distributed teams
-
-## Blog (Technical Writing)
-
-- Building a Unified Payment SDK for Nepal in Go
-- How I Built a Go Library for the NEPSE API
-- Dockerizing SvelteKit for Production
-- Building Conway's Game of Life in SvelteKit
-- Building a DSA Visualizer and Its Animation Engine
-
-Read more at: https://anishshrestha.com/system-design#blog

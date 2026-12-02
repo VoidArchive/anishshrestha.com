@@ -13,44 +13,33 @@
 
 <Seo
 	title="About | Anish Shrestha"
-	description="About Anish Shrestha, a Go backend developer: what I build, the tools I use, my availability for remote and contract work, and how to reach me."
+	description="About Anish Shrestha, a software engineer in Kathmandu: what I build, the tools I use, and how to reach me."
 />
 
 <main class="page container">
 	<h1 class="page-title">About</h1>
 	<div class="prose-block">
 		<p>
-			Hi, I’m Anish. I’m a Go backend developer in Kathmandu, and I spend most of my time on the
-			parts of a product nobody sees: the APIs, the payment flows, and the market data behind them.
+			Hi, I’m Anish. I’m a software engineer in Kathmandu. I build products end to end, and lately
+			games.
 		</p>
 		<p>
-			Most of what I’ve shipped is for Nepal’s financial systems. <a href="/projects/ntx">NTX</a> is
-			a stock research platform for the Nepal Stock Exchange. The
+			Most of what I’ve shipped so far is for Nepal’s financial systems. <a href="/projects/ntx"
+				>NTX</a
+			>
+			is a stock research platform for the Nepal Stock Exchange. The
 			<a href="/projects/nepal-payment-go">payment SDK</a> puts eSewa, Khalti, ConnectIPS and
-			FonePay behind one Go interface, and <a href="/projects/go-nepse">go-nepse</a> is a typed client
-			for NEPSE’s market data.
+			FonePay behind one Go interface, and <a href="/projects/go-nepse">go-nepse</a> is a typed
+			client for NEPSE’s market data. <a href="/projects/kursi-fighter">Kursi Fighter</a> is a browser
+			fighting game with rollback netcode.
 		</p>
 		<p>
-			Right now I’m <a href="/system-design">learning system design in public</a> with AI as a pair. I
-			only write up a lesson once a deployed project backs it.
+			I’m still learning system design, and I <a href="/writing#system-design"
+				>write up each lesson</a
+			>
+			once a deployed project backs it.
 		</p>
 	</div>
-
-	<section class="section" id="availability">
-		<h2>Availability</h2>
-		<div class="prose-block">
-			<p>
-				I’m open to remote backend roles and to contract work. Two things I can start on quickly:
-			</p>
-			<ul>
-				<li>
-					Payment integrations for Nepali companies: eSewa, Khalti, ConnectIPS or FonePay, including
-					the callback verification.
-				</li>
-				<li>NEPSE market data in your product, through an API or straight into your database.</li>
-			</ul>
-		</div>
-	</section>
 
 	<section class="section">
 		<h2>Skills</h2>
@@ -66,6 +55,12 @@
 
 	<section class="section" id="contact">
 		<h2>Contact</h2>
+		<div class="prose-block">
+			<p>
+				I’m open to contract work on payment integrations and NEPSE market data. Email is the
+				fastest way to reach me.
+			</p>
+		</div>
 		<dl class="rows">
 			<div>
 				<dt class="caps">Email</dt>
@@ -94,19 +89,6 @@
 </main>
 
 <style>
-	.prose-block ul {
-		margin: 0;
-		padding-left: 1.2em;
-		font-size: 17px;
-		line-height: 1.6;
-		max-width: 66ch;
-	}
-	.prose-block li {
-		margin-bottom: 0.4em;
-	}
-	.prose-block li::marker {
-		color: var(--color-spot-text);
-	}
 	.rows {
 		margin: 0;
 	}
