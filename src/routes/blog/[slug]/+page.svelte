@@ -56,7 +56,11 @@
 		{/if}
 
 		<footer class="post-foot">
-			<a class="btn" href="/blog">All posts</a>
+			<a
+				class="btn"
+				href={post.series === 'system-design' ? '/system-design' : '/system-design#blog'}
+				>All posts</a
+			>
 		</footer>
 	</article>
 </main>

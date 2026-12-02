@@ -1,31 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	const currentYear = new Date().getFullYear();
-
-	// Theme toggle: app.html has already set data-theme; this mirrors and changes it
-	let dark = $state(false);
-	onMount(() => {
-		dark = document.documentElement.dataset.theme === 'dark';
-	});
-	function toggleTheme() {
-		dark = !dark;
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-		try {
-			localStorage.setItem('theme', dark ? 'dark' : 'light');
-		} catch {
-			// private mode: the choice lasts for this page only
-		}
-	}
 </script>
 
 <footer class="colophon-foot">
 	<div class="container">
 		<p>&copy; {currentYear} Anish Shrestha</p>
-		<p>
-			<button class="theme" type="button" aria-pressed={dark} onclick={toggleTheme}
-				>Dark mode</button
-			>
-		</p>
 		<p>
 			<a class="github" href="https://github.com/VoidArchive" rel="me">VoidArchive on GitHub</a>
 		</p>
@@ -63,32 +42,6 @@
 		text-decoration: none;
 	}
 	.github:hover {
-		color: var(--color-spot-text);
-	}
-	.theme {
-		font: inherit;
-		letter-spacing: inherit;
-		text-transform: inherit;
-		color: inherit;
-		background: none;
-		border: 0;
-		padding: 4px 0;
-		cursor: pointer;
-	}
-	/* An 8px square, filled when dark mode is on: the same state marker the reading rows use */
-	.theme::before {
-		content: '';
-		display: inline-block;
-		width: 8px;
-		height: 8px;
-		margin-right: 8px;
-		border: 1.5px solid currentColor;
-		box-sizing: border-box;
-	}
-	.theme[aria-pressed='true']::before {
-		background: currentColor;
-	}
-	.theme:hover {
 		color: var(--color-spot-text);
 	}
 </style>

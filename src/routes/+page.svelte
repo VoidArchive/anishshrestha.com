@@ -81,7 +81,7 @@
 					</li>
 				{/each}
 			</ol>
-			<p class="more"><a href="/system-design">All entries, in order</a></p>
+			<p class="more"><a href="/system-design">All entries</a></p>
 		</section>
 	{/if}
 
@@ -386,12 +386,12 @@
 		.opening {
 			grid-template-columns: 1fr;
 		}
-		/* Proof links come straight after the claim; the screenshot follows them */
+		/* Source order holds: claim, the NTX screenshot, then the proof links, so the shot never reads as the last project's */
 		.proof {
 			grid-template-columns: 1fr;
-			grid-row: 2;
-			margin-bottom: 36px;
-			border-bottom: 1.5px solid var(--color-ink);
+		}
+		.shot {
+			margin-top: 20px;
 		}
 		.proof li,
 		.proof li:first-child,

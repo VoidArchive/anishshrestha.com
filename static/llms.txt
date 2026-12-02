@@ -65,4 +65,4 @@ Open to remote work, contract projects, and consulting engagements. Particularly
 - Building Conway's Game of Life in SvelteKit
 - Building a DSA Visualizer and Its Animation Engine
 
-Read more at: https://anishshrestha.com/blog
+Read more at: https://anishshrestha.com/system-design#blog

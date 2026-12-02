@@ -8,7 +8,7 @@
 
 <Seo
 	title="System Design | Anish Shrestha"
-	description="Anish Shrestha is learning system design in public. Every entry is a lesson backed by a project that is deployed and linked."
+	description="Anish Shrestha learns system design in public, each entry backed by a deployed project, plus posts on how the labs were built and what broke."
 />
 
 <main class="page page-wide container">
@@ -26,9 +26,9 @@
 	</div>
 
 	<section class="section">
-		<h2>Entries, in order</h2>
+		<h2>Entries, newest first</h2>
 		{#if data.entries.length > 0}
-			<ol class="entries">
+			<ol class="entries" reversed>
 				{#each data.entries as entry (entry.slug)}
 					<li>
 						<span class="no" aria-hidden="true">{entry.no}</span>
@@ -49,9 +49,31 @@
 			<p class="premise">The first entry is being written.</p>
 		{/if}
 		<p class="next">
-			More entries follow as the projects grow. They also show up on the <a href="/blog">blog</a>,
-			and the code behind each one is on the <a href="/projects">projects</a> page.
+			More entries follow as the projects grow. The code behind each one is on the
+			<a href="/projects">projects</a> page.
 		</p>
+	</section>
+
+	<section class="section" id="blog">
+		<h2>Other writing</h2>
+		<p class="lede">How the labs were built, and what broke.</p>
+		{#if data.posts.length > 0}
+			<ol class="ruled">
+				{#each data.posts as post (post.slug)}
+					<li>
+						<h3><a href="/blog/{post.slug}">{post.title}</a></h3>
+						<p>{post.description}</p>
+						<p class="meta">
+							<time class="tag" datetime={post.date}>{formatDate(post.date)}</time>
+							{#if post.relatedLab}<a class="tag" href={post.relatedLab.url}>Has a live lab</a>{/if}
+							{#each post.tags as tag (tag)}<span class="tag">{tag}</span>{/each}
+						</p>
+					</li>
+				{/each}
+			</ol>
+		{:else}
+			<p class="lede">No posts yet.</p>
+		{/if}
 	</section>
 </main>
 
@@ -125,6 +147,25 @@
 		font-style: italic;
 		font-size: 17px;
 		max-width: 62ch;
+	}
+	.lede {
+		font-style: italic;
+		font-size: 18px;
+		margin: 0 0 20px;
+	}
+	.ruled .meta {
+		margin: 0;
+	}
+	/* A hyphenated tag never breaks across lines */
+	.tag {
+		display: inline-block;
+		white-space: nowrap;
+		margin-right: 0.35em;
+	}
+	/* The dot trails its item, so a wrapped line never starts with one */
+	.tag:not(:last-child)::after {
+		content: ' ·';
+		color: var(--color-spot-text);
 	}
 	@media (max-width: 520px) {
 		.entries li {
