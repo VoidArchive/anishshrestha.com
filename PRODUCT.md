@@ -28,7 +28,7 @@ A Go backend developer learning system design in public with AI, with every less
 - Labs are used in the browser, on desktop and phones, often for a few minutes at a time. Pathfinding and grid labs involve dragging and tapping cells.
 - Blog posts are long technical reads with Go and TypeScript code blocks, tables, and callouts linking to the related lab.
 - Dev: `pnpm dev`. Deploy: Cloudflare Workers via wrangler. Every page is prerendered; labs hydrate in the browser.
-- Analytics: Umami. Contact: hi@anishshrestha.com, GitHub VoidArchive, LinkedIn theinanish.
+- Contact: hi@anishshrestha.com, GitHub VoidArchive, LinkedIn theinanish.
 
 ## Capabilities and Constraints
 
