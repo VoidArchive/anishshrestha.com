@@ -23,3 +23,7 @@
 /sitemap.xml
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
+
+# Font files only change with a new filename
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

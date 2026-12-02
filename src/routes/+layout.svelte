@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../fonts.css';
 	import '../app.css';
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import Header from '#lib/components/Header.svelte';
