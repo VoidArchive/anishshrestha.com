@@ -25,8 +25,8 @@
 		<div class="lead">
 			<h1>I make software and games.</h1>
 			<p class="dek">
-				I’m Anish Shrestha. NTX, Kursi Fighter and the rest of what I’ve made are below, with what I
-				wrote while making them.
+				Hi, I’m Anish. I make things like NTX, a stock research platform for Nepal, and Kursi
+				Fighter, a fighting game that runs in the browser. I write up how I built them too.
 			</p>
 		</div>
 
