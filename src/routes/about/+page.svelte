@@ -24,9 +24,9 @@
 			games.
 		</p>
 		<p>
-			Most of what I’ve shipped so far is for Nepal’s financial systems. <a href="/projects/ntx"
-				>NTX</a
-			>
+			Most of what I’ve shipped so far is for Nepal’s financial systems. <a href="/projects/ntx">
+				NTX
+			</a>
 			is a stock research platform for the Nepal Stock Exchange. The
 			<a href="/projects/nepal-payment-go">payment SDK</a> puts eSewa, Khalti, ConnectIPS and
 			FonePay behind one Go interface, and <a href="/projects/go-nepse">go-nepse</a> is a typed
@@ -34,9 +34,9 @@
 			fighting game with rollback netcode.
 		</p>
 		<p>
-			I’m still learning system design, and I <a href="/writing#system-design"
-				>write up each lesson</a
-			>
+			I’m still learning system design, and I <a href="/writing#system-design">
+				write up each lesson
+			</a>
 			once a deployed project backs it.
 		</p>
 	</div>

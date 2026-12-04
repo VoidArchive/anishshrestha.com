@@ -25,9 +25,9 @@
 					<p>{p.summary}</p>
 					<p>{p.proves}</p>
 					<p class="meta links">
-						<a href="/projects/{p.slug}"
-							>{p.runs.chains.length > 0 ? 'How it runs' : 'Project page'}</a
-						>
+						<a href="/projects/{p.slug}">
+							{p.runs.chains.length > 0 ? 'How it runs' : 'Project page'}
+						</a>
 						{#each p.links.filter((l) => l.href.startsWith('http')).slice(0, 2) as link (link.href)}
 							<span class="sep" aria-hidden="true">·</span><a href={link.href}>{link.label}</a>
 						{/each}

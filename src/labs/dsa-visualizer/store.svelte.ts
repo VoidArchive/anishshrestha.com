@@ -36,7 +36,7 @@ const activeTimeouts = new SvelteSet<number>();
  * Automatically adds timeout ID to tracking set for cleanup
  */
 function createTrackedTimeout(callback: () => void, delay: number): number {
-	const timeoutId = setTimeout(() => {
+	const timeoutId = window.setTimeout(() => {
 		activeTimeouts.delete(timeoutId);
 		callback();
 	}, delay);

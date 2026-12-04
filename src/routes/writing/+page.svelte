@@ -35,9 +35,9 @@
 							<p>{entry.description}</p>
 							<p class="meta">
 								<time datetime={entry.date}>{formatDate(entry.date)}</time>
-								{#if entry.project}· Backed by <a href="/projects/{entry.project.slug}"
-										>{entry.project.name}</a
-									>{/if}
+								{#if entry.project}· Backed by <a href="/projects/{entry.project.slug}">
+										{entry.project.name}
+									</a>{/if}
 							</p>
 						</div>
 					</li>

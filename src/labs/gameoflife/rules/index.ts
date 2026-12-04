@@ -102,7 +102,7 @@ export function nextGeneration(
 			const neighbors = countNeighbors(currentGrid, x, y, wrapEdges);
 
 			// Conway's rules implementation
-			let willLive = false;
+			let willLive: boolean;
 
 			if (isAlive) {
 				// Live cell survives with 2-3 neighbors

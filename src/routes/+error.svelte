@@ -34,9 +34,9 @@
 		<button class="btn-secondary" type="button" onclick={goBack}>Go back</button>
 	</p>
 	<p class="meta">
-		<a href="mailto:hi@anishshrestha.com?subject=Error%20{status}%20at%20{page.url.pathname}"
-			>Report this</a
-		>
+		<a href="mailto:hi@anishshrestha.com?subject=Error%20{status}%20at%20{page.url.pathname}">
+			Report this
+		</a>
 	</p>
 </main>
 

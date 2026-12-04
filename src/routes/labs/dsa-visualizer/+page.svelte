@@ -89,9 +89,9 @@
 		<p class="more">
 			<a href="/blog/building-dsa-visualizer-animation-engine">How the animation engine works</a>
 			·
-			<a href="/blog/pathfinding-visualizer-forgot-its-past"
-				>Why the pathfinding grid forgot its past</a
-			>
+			<a href="/blog/pathfinding-visualizer-forgot-its-past">
+				Why the pathfinding grid forgot its past
+			</a>
 		</p>
 	</section>
 </div>

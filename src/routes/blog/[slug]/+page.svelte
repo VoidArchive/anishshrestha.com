@@ -59,8 +59,9 @@
 			<a
 				class="btn"
 				href={post.series === 'system-design' ? '/writing#system-design' : '/writing#blog'}
-				>All posts</a
 			>
+				All posts
+			</a>
 		</footer>
 	</article>
 </main>

@@ -47,8 +47,9 @@
 					stroke="currentColor"
 					stroke-width="1.5"
 					stroke-linecap="square"
-					><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg
 				>
+					<line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+				</svg>
 			{:else if cell === 'O'}
 				<svg
 					class="icon"
@@ -56,8 +57,10 @@
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="1.5"><circle cx="12" cy="12" r="9" /></svg
+					stroke-width="1.5"
 				>
+					<circle cx="12" cy="12" r="9" />
+				</svg>
 			{/if}
 		</button>
 	{/each}

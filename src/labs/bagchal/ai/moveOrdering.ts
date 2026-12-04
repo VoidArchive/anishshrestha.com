@@ -22,8 +22,8 @@ export class MoveOrderer {
 		points: Point[]
 	): Move[] {
 		return moves.sort((a, b) => {
-			let aScore = 0;
-			let bScore = 0;
+			let aScore: number;
+			let bScore: number;
 			if (maximizing) {
 				aScore = this.calculateTigerMoveScore(a);
 				bScore = this.calculateTigerMoveScore(b);

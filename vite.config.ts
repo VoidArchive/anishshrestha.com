@@ -8,10 +8,13 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
+		mdsvex({
+			extensions: ['.md'],
+			smart_punctuation: true,
+			highlight: { languages: { nginx: 'bash' } }
+		}),
 		sveltekit({
-			preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
-			extensions: ['.svelte', '.svx', '.md'],
-			inspector: true,
+			preprocess: [vitePreprocess()],
 			adapter: adapter()
 		})
 	]

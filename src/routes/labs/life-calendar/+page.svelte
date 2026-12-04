@@ -169,9 +169,9 @@
 				{/if}
 			{/each}
 
-			<text x="-3" y="0" text-anchor="end" transform="rotate(-90, -3, 0)" class="axis-title"
-				>Years ←</text
-			>
+			<text x="-3" y="0" text-anchor="end" transform="rotate(-90, -3, 0)" class="axis-title">
+				Years ←
+			</text>
 
 			{#each years as year (year)}
 				{#if year % 5 === 0}

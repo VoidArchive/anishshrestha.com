@@ -199,7 +199,7 @@ export class PathfindingAlgorithms {
 					description: `Found target node at (${x}, ${y})`,
 					state: {
 						grid: this.updateGrid(grid, x, y, 'visited'),
-						nodesVisited: ++nodesVisitedCount
+						nodesVisited: nodesVisitedCount + 1
 					}
 				});
 
@@ -464,7 +464,7 @@ export class PathfindingAlgorithms {
 					description: `Found target node at (${x}, ${y}) with distance ${currentDistance}`,
 					state: {
 						grid: this.updateGrid(grid, x, y, 'visited'),
-						nodesVisited: ++nodesVisitedCount
+						nodesVisited: nodesVisitedCount + 1
 					}
 				});
 

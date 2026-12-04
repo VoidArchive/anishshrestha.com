@@ -31,13 +31,13 @@
 
 <header class="running-head">
 	<div class="container">
-		<a class="masthead" href="/"
-			><svg class="mark" viewBox="24 24 208 212" aria-hidden="true"
-				><path class="arc" d="M46.4 148.7A122 122 0 0 0 209.6 148.7" /><path
+		<a class="masthead" href="/">
+			<svg class="mark" viewBox="24 24 208 212" aria-hidden="true">
+				<path class="arc" d="M46.4 148.7A122 122 0 0 0 209.6 148.7" /><path
 					d="M129.1 84.1L64.6 195.8L26.4 234L40.4 181.8L104.9 70.1ZM151.1 70.1L215.6 181.8L229.6 234L191.4 195.8L126.9 84.1Z"
-				/><path fill-rule="evenodd" d="M128 26a32 32 0 1 0 .01 0ZM128 46a12 12 0 1 0 .01 0Z" /></svg
-			>anishshrestha.com</a
-		>
+				/><path fill-rule="evenodd" d="M128 26a32 32 0 1 0 .01 0ZM128 46a12 12 0 1 0 .01 0Z" />
+			</svg>anishshrestha.com
+		</a>
 		<nav aria-label="Primary">
 			{#each links as link (link.href)}
 				<a href={link.href} aria-current={current(link) ? 'page' : undefined}>{link.label}</a>

@@ -158,22 +158,28 @@ for the grid, and the current step as a serif caption.
 				class="btn"
 				class:active={tool === 'wall'}
 				onclick={() => (tool = 'wall')}
-				disabled={dsa.isAnimating}>Draw walls</button
+				disabled={dsa.isAnimating}
 			>
+				Draw walls
+			</button>
 			<button
 				type="button"
 				class="btn"
 				class:active={tool === 'start'}
 				onclick={() => (tool = 'start')}
-				disabled={dsa.isAnimating}>Place start</button
+				disabled={dsa.isAnimating}
 			>
+				Place start
+			</button>
 			<button
 				type="button"
 				class="btn"
 				class:active={tool === 'end'}
 				onclick={() => (tool = 'end')}
-				disabled={dsa.isAnimating}>Place end</button
+				disabled={dsa.isAnimating}
 			>
+				Place end
+			</button>
 		</div>
 		<div
 			class="grid"

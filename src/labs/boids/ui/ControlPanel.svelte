@@ -35,17 +35,17 @@
 
 	<!-- Separation Weight -->
 	<label class="control-group">
-		<span class="caps control-label"
-			>Separation <b>{state.params.separationWeight.toFixed(1)}</b></span
-		>
+		<span class="caps control-label">
+			Separation <b>{state.params.separationWeight.toFixed(1)}</b>
+		</span>
 		<input type="range" min="0" max="5" step="0.1" bind:value={state.params.separationWeight} />
 	</label>
 
 	<!-- Alignment Weight -->
 	<label class="control-group">
-		<span class="caps control-label"
-			>Alignment <b>{state.params.alignmentWeight.toFixed(1)}</b></span
-		>
+		<span class="caps control-label">
+			Alignment <b>{state.params.alignmentWeight.toFixed(1)}</b>
+		</span>
 		<input type="range" min="0" max="5" step="0.1" bind:value={state.params.alignmentWeight} />
 	</label>
 
