@@ -5,7 +5,6 @@
   # Security Headers
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Allow all bots and crawlers - don't block AI assistants or SEO crawlers
@@ -21,6 +20,10 @@
   Access-Control-Allow-Origin: *
 
 /sitemap.xml
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
+/rss.xml
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
 

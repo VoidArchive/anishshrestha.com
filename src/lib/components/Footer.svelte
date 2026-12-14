@@ -7,6 +7,7 @@
 		<p>&copy; {currentYear} Anish Shrestha</p>
 		<p>
 			<a class="github" href="https://github.com/VoidArchive" rel="me">VoidArchive on GitHub</a>
+			· <a class="github" href="/rss.xml">RSS</a>
 		</p>
 	</div>
 </footer>

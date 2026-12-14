@@ -9,13 +9,20 @@ const staticPaths = Object.keys(import.meta.glob('/src/routes/**/+page.svelte'))
 	.map((file) => file.slice('/src/routes'.length, -'/+page.svelte'.length));
 
 export async function GET() {
-	const today = new Date().toISOString().split('T')[0];
 	const posts = await getBlogPosts();
+	// The home page and /writing change when a post does
+	const newest = posts
+		.map((p) => p.updated ?? p.date)
+		.sort()
+		.at(-1);
 
 	const urls = [
-		...staticPaths.map((path) => ({ path, lastmod: path === '' ? today : undefined })),
+		...staticPaths.map((path) => ({
+			path,
+			lastmod: path === '' || path === '/writing' ? newest : undefined
+		})),
 		...projects.map((p) => ({ path: `/projects/${p.slug}`, lastmod: undefined })),
-		...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.date }))
+		...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated ?? p.date }))
 	];
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>

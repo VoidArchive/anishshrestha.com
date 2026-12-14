@@ -8,7 +8,7 @@
 	description="Play Tic Tac Toe against an unbeatable minimax player, or a friend, in the browser."
 />
 
-<section class="container py-8 lg:py-12">
+<main class="container py-8 lg:py-12">
 	<Shell />
 
 	<section class="section rules" id="about">
@@ -64,4 +64,4 @@
 			<a href="/labs/bagchal">The same minimax code plays tigers and goats in Bagh Chal</a>
 		</p>
 	</section>
-</section>
+</main>

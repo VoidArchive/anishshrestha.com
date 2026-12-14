@@ -95,7 +95,6 @@
 				const moveId = parseInt(validMoveElement.getAttribute('data-valid-move-id') || '');
 				if (!isNaN(moveId) && validMoves.includes(moveId)) {
 					onDrop?.(moveId);
-					handlePointClick(moveId);
 				}
 			}
 		}

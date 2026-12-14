@@ -154,15 +154,15 @@ warp-cli disconnect
 
 ## Advanced configuration
 
-### Custom DNS settings
+### DNS filtering
 
-You can configure custom DNS servers even in WARP mode:
+WARP can switch its resolver to 1.1.1.1 for Families, which blocks malware domains:
 
 ```bash
-# Set custom DNS (example: Quad9)
+# Block malware domains (1.1.1.1 for Families)
 warp-cli dns families malware
 
-# Reset to Cloudflare DNS
+# Back to plain 1.1.1.1
 warp-cli dns families off
 ```
 

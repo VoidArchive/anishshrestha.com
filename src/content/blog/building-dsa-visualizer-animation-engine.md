@@ -425,13 +425,9 @@ const algorithmComplexity = {
 
 Showing the theoretical complexity next to the actual operation counts helps students connect the analysis with what the algorithm really does.
 
-### Progressive disclosure
+### Controls
 
-The interface uses progressive disclosure so beginners are not overwhelmed:
-
-1. Basic mode has play/pause controls and speed adjustment
-2. Advanced mode has step controls, statistics, and complexity analysis
-3. Expert mode has algorithm parameter tuning and custom array input
+Everything sits on one panel. Play, pause and speed come first. Step back, step forward and skip to end are next to them for when you want to go one comparison at a time, and the comparison and swap counts update under the board.
 
 ### Interactive array manipulation
 

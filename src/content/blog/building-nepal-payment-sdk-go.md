@@ -2,6 +2,7 @@
 title: 'Building a Unified Payment SDK for Nepal in Go'
 slug: 'building-nepal-payment-sdk-go'
 description: 'A type-safe Go SDK that puts eSewa, Khalti, ConnectIPS and FonePay behind one interface and handles their HMAC signatures and RSA certificates.'
+updated: '2026-11-25'
 date: '2026-01-14'
 published: true
 tags: ['go', 'payments', 'nepal', 'fintech', 'sdk', 'open-source']
@@ -190,6 +191,8 @@ ok  providers/khalti      0.007s
 Each test covers configuration validation, payment initiation, callback verification, signature validation, and error handling.
 
 ## Getting started
+
+This is the v1 quick start, kept as I wrote it. For v2 the module path ends in `/v2`, amounts are in paisa (Rs 100 is `10000`), and `VerifyPayment` takes an `OriginalOrderID`. [The v2 post](/blog/nepal-payment-go-v2-audit-threat-model) shows the current calls.
 
 ```bash
 go get github.com/voidarchive/nepal-payment-go

@@ -30,6 +30,7 @@
 </script>
 
 <header class="running-head">
+	<a class="sr-only focus:not-sr-only" href="#content">Skip to content</a>
 	<div class="container">
 		<a class="masthead" href="/">
 			<svg class="mark" viewBox="24 24 208 212" aria-hidden="true">

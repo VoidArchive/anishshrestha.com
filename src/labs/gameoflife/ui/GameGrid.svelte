@@ -84,6 +84,25 @@ Implements virtual scrolling for large grids (>50x50) to optimize performance.
 		scrollLeft = target.scrollLeft;
 	}
 
+	// The grid is one Tab stop; arrow keys move focus between cells (roving tabindex).
+	// Virtualized, a target outside the rendered window is not focused.
+	let focusX = $state(0);
+	let focusY = $state(0);
+	const ARROWS: Record<string, [number, number]> = {
+		ArrowLeft: [-1, 0],
+		ArrowRight: [1, 0],
+		ArrowUp: [0, -1],
+		ArrowDown: [0, 1]
+	};
+	function handleCellKeydown(e: KeyboardEvent, x: number, y: number): void {
+		const d = ARROWS[e.key];
+		if (!d) return;
+		e.preventDefault();
+		const nx = Math.min(gridWidth - 1, Math.max(0, x + d[0]));
+		const ny = Math.min(gridHeight - 1, Math.max(0, y + d[1]));
+		gridContainer.querySelector<HTMLElement>(`[data-x="${nx}"][data-y="${ny}"]`)?.focus();
+	}
+
 	function updateContainerDimensions(): void {
 		if (gridContainer) {
 			containerWidth = gridContainer.clientWidth;
@@ -113,7 +132,7 @@ Implements virtual scrolling for large grids (>50x50) to optimize performance.
 	class="game-grid-container"
 	class:running
 	onscroll={useVirtualization ? handleScroll : undefined}
-	role="grid"
+	role="group"
 	aria-label="Conway's Game of Life grid, {gridWidth} by {gridHeight} cells. Click a cell to toggle it."
 >
 	{#if useVirtualization}
@@ -137,8 +156,13 @@ Implements virtual scrolling for large grids (>50x50) to optimize performance.
 					aria-label="Cell at position {cell.x}, {cell.y}. Currently {isCellAlive(cell.x, cell.y)
 						? 'alive'
 						: 'dead'}"
-					aria-selected={isCellAlive(cell.x, cell.y)}
-					role="gridcell"
+					aria-pressed={isCellAlive(cell.x, cell.y)}
+					tabindex={cell.x === Math.min(focusX, gridWidth - 1) &&
+					cell.y === Math.min(focusY, gridHeight - 1)
+						? 0
+						: -1}
+					onkeydown={(e) => handleCellKeydown(e, cell.x, cell.y)}
+					onfocus={() => ((focusX = cell.x), (focusY = cell.y))}
 					data-x={cell.x}
 					data-y={cell.y}
 				></button>
@@ -159,8 +183,13 @@ Implements virtual scrolling for large grids (>50x50) to optimize performance.
 					aria-label="Cell at position {cell.x}, {cell.y}. Currently {isCellAlive(cell.x, cell.y)
 						? 'alive'
 						: 'dead'}"
-					aria-selected={isCellAlive(cell.x, cell.y)}
-					role="gridcell"
+					aria-pressed={isCellAlive(cell.x, cell.y)}
+					tabindex={cell.x === Math.min(focusX, gridWidth - 1) &&
+					cell.y === Math.min(focusY, gridHeight - 1)
+						? 0
+						: -1}
+					onkeydown={(e) => handleCellKeydown(e, cell.x, cell.y)}
+					onfocus={() => ((focusX = cell.x), (focusY = cell.y))}
 					data-x={cell.x}
 					data-y={cell.y}
 				></button>

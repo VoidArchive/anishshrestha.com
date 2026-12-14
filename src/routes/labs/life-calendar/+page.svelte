@@ -4,11 +4,21 @@
 	import { SvelteSet } from 'svelte/reactivity';
 
 	let birthDate = $state('2000-03-28');
-	let livedWeeks = $state(0);
 
 	const TOTAL_YEARS = 100;
 	const WEEKS_PER_YEAR = 52;
 	const TOTAL_WEEKS = TOTAL_YEARS * WEEKS_PER_YEAR;
+
+	const WEEK_MS = 1000 * 60 * 60 * 24 * 7;
+	// 'T00:00' parses the date as local midnight, not UTC
+	const livedWeeks = $derived(
+		birthDate
+			? Math.min(
+					TOTAL_WEEKS,
+					Math.max(0, Math.ceil((Date.now() - new Date(birthDate + 'T00:00').getTime()) / WEEK_MS))
+				)
+			: 0
+	);
 
 	const weeksLeft = $derived(Math.max(0, TOTAL_WEEKS - livedWeeks));
 	const percentLived = $derived(Math.min(100, (livedWeeks / TOTAL_WEEKS) * 100).toFixed(1));
@@ -23,16 +33,6 @@
 				navigator.maxTouchPoints > 0 ||
 				window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		}
-	});
-
-	// Calculate lived weeks when birthDate changes
-	$effect(() => {
-		if (!birthDate) return;
-		const birth = new Date(birthDate);
-		const now = new Date();
-		const diffTime = Math.abs(now.getTime() - birth.getTime());
-		const diffWeeks = Math.ceil(diffTime / (1000 * 60 * 60 * 24 * 7));
-		livedWeeks = diffWeeks;
 	});
 
 	// Pre-compute grid data to avoid recalculation in template
@@ -51,7 +51,7 @@
 	let svgRef: SVGSVGElement;
 	let mousePos = { x: -100, y: -100 };
 	let isHovering = false;
-	let animationFrameId: number;
+	let animationFrameId = 0;
 
 	$effect(() => () => cancelAnimationFrame(animationFrameId));
 	let dirtyKeys = new SvelteSet<string>();
@@ -132,132 +132,136 @@
 	description="Your life drawn in weeks: enter a birth date and see every week of a hundred years as one square, lived or still ahead."
 />
 
-<main class="lab life-calendar container">
-	<header>
-		<div>
-			<h1>Life Calendar</h1>
-			<p class="dek">Your life in weeks: one square per week, a hundred years in rows.</p>
-		</div>
-		<div class="field">
-			<label for="birthdate" class="caps">Birth date</label>
-			<input type="date" id="birthdate" bind:value={birthDate} />
-		</div>
-		<!-- The browser's print dialog covers both: a printer, or "Save as PDF" -->
-		<button type="button" class="print caps" onclick={() => window.print()}>
-			Print / Save as PDF
-		</button>
-	</header>
+<main>
+	<div class="lab life-calendar container">
+		<header>
+			<div>
+				<h1>Life Calendar</h1>
+				<p class="dek">Your life in weeks: one square per week, a hundred years in rows.</p>
+			</div>
+			<div class="field">
+				<label for="birthdate" class="caps">Birth date</label>
+				<input type="date" id="birthdate" bind:value={birthDate} />
+			</div>
+			<!-- The browser's print dialog covers both: a printer, or "Save as PDF" -->
+			<button type="button" class="print caps" onclick={() => window.print()}>
+				Print / Save as PDF
+			</button>
+		</header>
 
-	<figure class="plate">
-		<svg
-			bind:this={svgRef}
-			viewBox="-4 -6 60 110"
-			preserveAspectRatio="xMidYMin meet"
-			class="touch-none select-none"
-			role="img"
-			aria-label="Life Calendar Grid"
-			onmousemove={handleMouseMove}
-			onmouseleave={handleMouseLeave}
-		>
-			<text x="0" y="-3.5" text-anchor="start" class="axis-title">Weeks →</text>
+		<figure class="plate">
+			<svg
+				bind:this={svgRef}
+				viewBox="-4 -6 60 110"
+				preserveAspectRatio="xMidYMin meet"
+				class="touch-none select-none"
+				role="img"
+				aria-label="Life Calendar Grid"
+				onmousemove={handleMouseMove}
+				onmouseleave={handleMouseLeave}
+			>
+				<text x="0" y="-3.5" text-anchor="start" class="axis-title">Weeks →</text>
 
-			{#each weeks as week (week)}
-				{#if (week + 1) % 5 === 0 || week === 0}
-					<text x={week + 0.4} y="-1.5" text-anchor="middle" class="label-text">
-						{week + 1}
-					</text>
-				{/if}
-			{/each}
-
-			<text x="-3" y="0" text-anchor="end" transform="rotate(-90, -3, 0)" class="axis-title">
-				Years ←
-			</text>
-
-			{#each years as year (year)}
-				{#if year % 5 === 0}
-					<text x="-1" y={year + 0.6} text-anchor="end" class="label-text">
-						{year}
-					</text>
-				{/if}
-			{/each}
-
-			<g>
-				{#each years as year (year)}
-					{#each weeks as week (week)}
-						<rect
-							id={`cell-${year}-${week}`}
-							x={week}
-							y={year}
-							width="0.8"
-							height="0.8"
-							class="cell"
-							class:lived={isLived(year, week)}
-							class:current={isCurrent(year, week)}
-							vector-effect="non-scaling-stroke"
-						></rect>
-					{/each}
+				{#each weeks as week (week)}
+					{#if (week + 1) % 5 === 0 || week === 0}
+						<text x={week + 0.4} y="-1.5" text-anchor="middle" class="label-text">
+							{week + 1}
+						</text>
+					{/if}
 				{/each}
-			</g>
-		</svg>
 
-		<figcaption class="reading">
-			<span class="k lived">Weeks lived {livedWeeks.toLocaleString()}</span>
-			<span class="k left">Weeks left {weeksLeft.toLocaleString()}</span>
-			<span>{percentLived}% lived</span>
-		</figcaption>
-	</figure>
+				<text x="-3" y="0" text-anchor="end" transform="rotate(-90, -3, 0)" class="axis-title">
+					Years ←
+				</text>
+
+				{#each years as year (year)}
+					{#if year % 5 === 0}
+						<text x="-1" y={year + 0.6} text-anchor="end" class="label-text">
+							{year}
+						</text>
+					{/if}
+				{/each}
+
+				<g>
+					{#each years as year (year)}
+						{#each weeks as week (week)}
+							<rect
+								id={`cell-${year}-${week}`}
+								x={week}
+								y={year}
+								width="0.8"
+								height="0.8"
+								class="cell"
+								class:lived={isLived(year, week)}
+								class:current={isCurrent(year, week)}
+								vector-effect="non-scaling-stroke"
+							></rect>
+						{/each}
+					{/each}
+				</g>
+			</svg>
+
+			<figcaption class="reading">
+				<span class="k lived">Weeks lived {livedWeeks.toLocaleString()}</span>
+				<span class="k left">Weeks left {weeksLeft.toLocaleString()}</span>
+				<span>{percentLived}% lived</span>
+			</figcaption>
+		</figure>
+	</div>
+
+	<div class="notes container pb-8 lg:pb-12">
+		<section class="section rules" id="about">
+			<h2>How the life calendar works</h2>
+			<p class="intro">
+				Each square is one week. Each row is a year of 52 weeks, and there are a hundred rows, so
+				the whole grid is 5,200 weeks. Filled squares are the weeks you’ve lived, counting the one
+				you’re in now. The outlined ones are what’s left if you make it to 100.
+			</p>
+
+			<div class="cols">
+				<div>
+					<h3>Using it</h3>
+					<ol>
+						<li>
+							Type your birth date into the field. The grid and the numbers update right away.
+						</li>
+						<li>The line under the grid gives weeks lived, weeks left and the percentage lived.</li>
+						<li>
+							Print / Save as PDF opens your browser’s print dialog. It prints the grid on one A4
+							page, always in the light colours, without the date field.
+						</li>
+						<li>
+							On a desktop, the squares near your cursor swell a little. That’s off on touch screens
+							and if you’ve asked for reduced motion.
+						</li>
+					</ol>
+				</div>
+
+				<div>
+					<h3>Reading the grid</h3>
+					<p>
+						Rows run from the top, starting the week you were born. The numbers down the left mark
+						every fifth year from 0, and the numbers across the top mark week 1 and then every fifth
+						week up to 50. A hundred years is generous for most people. I still find it odd that
+						even the full grid fits on one sheet of paper.
+					</p>
+
+					<h3>Your birth date stays here</h3>
+					<p>
+						The counting happens in your browser. This page doesn’t send the date anywhere and
+						doesn’t save it, so if you reload, it goes back to the default date.
+					</p>
+
+					<h3>One simplification</h3>
+					<p>
+						Every row is exactly 52 weeks, but a real year is a day or two longer, so the grid runs
+						slightly ahead of the calendar: about a week every five or six years.
+					</p>
+				</div>
+			</div>
+		</section>
+	</div>
 </main>
-
-<div class="notes container pb-8 lg:pb-12">
-	<section class="section rules" id="about">
-		<h2>How the life calendar works</h2>
-		<p class="intro">
-			Each square is one week. Each row is a year of 52 weeks, and there are a hundred rows, so the
-			whole grid is 5,200 weeks. Filled squares are the weeks you’ve lived, counting the one you’re
-			in now. The outlined ones are what’s left if you make it to 100.
-		</p>
-
-		<div class="cols">
-			<div>
-				<h3>Using it</h3>
-				<ol>
-					<li>Type your birth date into the field. The grid and the numbers update right away.</li>
-					<li>The line under the grid gives weeks lived, weeks left and the percentage lived.</li>
-					<li>
-						Print / Save as PDF opens your browser’s print dialog. It prints the grid on one A4
-						page, always in the light colours, without the date field.
-					</li>
-					<li>
-						On a desktop, the squares near your cursor swell a little. That’s off on touch screens
-						and if you’ve asked for reduced motion.
-					</li>
-				</ol>
-			</div>
-
-			<div>
-				<h3>Reading the grid</h3>
-				<p>
-					Rows run from the top, starting the week you were born. The numbers down the left mark
-					every fifth year from 0, and the numbers across the top mark week 1 and then every fifth
-					week up to 50. A hundred years is generous for most people. I still find it odd that even
-					the full grid fits on one sheet of paper.
-				</p>
-
-				<h3>Your birth date stays here</h3>
-				<p>
-					The counting happens in your browser. This page doesn’t send the date anywhere and doesn’t
-					save it, so if you reload, it goes back to the default date.
-				</p>
-
-				<h3>One simplification</h3>
-				<p>
-					Every row is exactly 52 weeks, but a real year is a day or two longer, so the grid runs
-					slightly ahead of the calendar: about a week every five or six years.
-				</p>
-			</div>
-		</div>
-	</section>
-</div>
 
 <style>
 	.lab {
@@ -291,7 +295,7 @@
 		gap: 6px;
 	}
 	.field input {
-		font-size: 13px;
+		font-size: 16px; /* under 16px iOS Safari zooms the page on focus */
 		font-variant-numeric: tabular-nums;
 		padding: 7px 12px;
 		border: 1px solid var(--color-ink);

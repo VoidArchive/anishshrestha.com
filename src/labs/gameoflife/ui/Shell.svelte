@@ -24,7 +24,7 @@ sits beneath it, and the controls follow (beside it on desktop, after it on phon
 	});
 </script>
 
-<main class="lab container">
+<div class="lab container">
 	<header class="lab-head">
 		<h1>Game of Life</h1>
 		<p class="dek">
@@ -65,7 +65,7 @@ sits beneath it, and the controls follow (beside it on desktop, after it on phon
 		blogTitle="Making Game of Life Playable on a Phone"
 		blogUrl="/blog/game-of-life-on-a-phone"
 	/>
-</main>
+</div>
 
 <style>
 	.lab {

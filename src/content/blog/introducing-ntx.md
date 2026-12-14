@@ -3,6 +3,7 @@ title: 'Introducing NTX: The Modern Way to Explore NEPSE'
 slug: 'introducing-ntx'
 description: 'How I built NTX, a fast, ad-free company snapshot and screener for NEPSE, with Go, ConnectRPC, SQLite and SvelteKit.'
 date: '2026-01-13'
+updated: '2026-11-14'
 published: true
 tags: ['go', 'sveltekit', 'nepse', 'connect-rpc', 'ntx', 'open-source']
 series: 'system-design'

@@ -19,16 +19,16 @@ The most interesting part of the NEPSE API is its authentication mechanism, whic
 
 The server sends a "proof" response containing 5 integer "salts":
 
-```go
+```json
 {
-  "salt1": 105,
-  "salt2": 110,
-  "salt3": 99,
-  "salt4": 115,
-  "salt5": 112,
-  "accessToken": "...",
-  "refreshToken": "...",
-  "serverTime": 1704234234000
+	"salt1": 105,
+	"salt2": 110,
+	"salt3": 99,
+	"salt4": 115,
+	"salt5": 112,
+	"accessToken": "...",
+	"refreshToken": "...",
+	"serverTime": 1704234234000
 }
 ```
 

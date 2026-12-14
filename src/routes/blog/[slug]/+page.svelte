@@ -1,13 +1,29 @@
 <script lang="ts">
 	import { formatDate } from '#lib/utils/blog.js';
 	import Seo from '#lib/components/Seo.svelte';
-	import { projects } from '#lib/site.js';
+	import { SITE, projects } from '#lib/site.js';
 	import LiveDemoCallout from '#lib/components/LiveDemoCallout.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	let post = $derived(data.post);
 	let backing = $derived(projects.find((p) => p.slug === post.project));
+	let postUrl = $derived(`${SITE}/blog/${post.slug}`);
+	// '<' escaped so post text can never close the script tag early
+	let jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'BlogPosting',
+			headline: post.title,
+			description: post.description,
+			datePublished: post.date,
+			dateModified: post.updated ?? post.date,
+			url: postUrl,
+			mainEntityOfPage: postUrl,
+			keywords: post.tags,
+			author: { '@type': 'Person', name: 'Anish Shrestha', url: SITE }
+		}).replace(/</g, '\\u003c')
+	);
 </script>
 
 <Seo
@@ -16,7 +32,15 @@
 		: post.title}
 	description={post.description}
 	type="article"
+	publishedTime={post.date}
+	modifiedTime={post.updated}
+	tags={post.tags}
 />
+
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own JSON, '<' escaped above -->
+	{@html `<script type="application/ld+json">${jsonLd}</` + `script>`}
+</svelte:head>
 
 <main class="page container">
 	<article class="post">
@@ -24,7 +48,9 @@
 			<h1 class="page-title">{post.title}</h1>
 			<p class="dek">{post.description}</p>
 			<p class="meta stamp">
-				<time datetime={post.date}>{formatDate(post.date)}</time> · {post.tags.join(' · ')}
+				<time datetime={post.date}>{formatDate(post.date)}</time>{#if post.updated}
+					· updated <time datetime={post.updated}>{formatDate(post.updated)}</time>{/if}
+				· {post.tags.join(' · ')}
 			</p>
 			{#if post.series === 'system-design'}
 				<p class="series">

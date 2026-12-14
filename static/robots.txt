@@ -4,5 +4,4 @@ Allow: /
 
 Sitemap: https://anishshrestha.com/sitemap.xml
 
-# For AI agents, see https://llmstxt.org
-LLMs-Txt: https://anishshrestha.com/llms.txt
+# For AI agents: https://anishshrestha.com/llms.txt (see https://llmstxt.org)

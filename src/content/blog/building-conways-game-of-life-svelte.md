@@ -4,7 +4,7 @@ slug: 'building-conways-game-of-life-svelte'
 description: "Implementing Conway's Game of Life with SvelteKit, covering cellular automata rules, performance optimization, and pattern library integration."
 date: '2025-06-25'
 published: true
-tags: ['gamedev', 'sveltekit', 'typescript', 'cellular-automata', 'simulation']
+tags: ['game-dev', 'sveltekit', 'typescript', 'cellular-automata', 'simulation']
 labSlug: 'gameoflife'
 relatedLab:
   name: 'Game of Life'
@@ -123,7 +123,7 @@ I create a completely new grid for each generation and never modify the old one 
 
 ### Memory allocation strategy
 
-Creating new arrays every generation puts unnecessary pressure on the garbage collector. I implemented an object pooling system for grid management:
+Every generation allocates a fresh grid, and the garbage collector cleans up the old one. I never added pooling. The helper that makes a grid is about as plain as it gets:
 
 ```typescript
 export function createEmptyGrid(width: number, height: number): Grid {

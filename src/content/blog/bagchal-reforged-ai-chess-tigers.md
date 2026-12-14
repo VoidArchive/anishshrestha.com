@@ -252,7 +252,7 @@ Transposition tables cache position evaluations to avoid recalculation:
 const transpositionTable = new Map<string, { score: number; depth: number }>();
 
 function getPositionKey(state: GameState): string {
-	return `${state.board.map((p) => p?.type[0] || '-').join('')}_${state.phase}_${state.currentPlayer}`;
+	return `${state.board.map((p) => p?.type[0] || '-').join('')}_${state.phase}_${state.currentPlayer}_${state.goatsPlaced}_${state.goatsCaptured}`;
 }
 ```
 
@@ -293,10 +293,11 @@ Final AI characteristics:
 
 Things that could make it stronger:
 
-1. An opening book of pre-computed best moves for common opening positions
-2. Endgame tables, meaning perfect play databases for positions with few pieces
-3. Neural network evaluation functions trained on expert games
-4. Parallel search on multiple threads for faster deep analysis
+1. Endgame tables, meaning perfect play databases for positions with few pieces
+2. Neural network evaluation functions trained on expert games
+3. Parallel search on multiple threads for faster deep analysis
+
+An opening book used to be on this list. The lab has one now, so when the computer plays goats it places its first four from a table.
 
 ## Conclusion
 

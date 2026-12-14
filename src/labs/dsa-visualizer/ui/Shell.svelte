@@ -54,7 +54,7 @@ reading row, and a controls column. On narrow screens the board comes first.
 </script>
 
 <ErrorBoundary fallback="The DSA Visualizer encountered an error. Please try refreshing the page.">
-	<main class="dsa container">
+	<div class="dsa container">
 		<header class="head">
 			<h1>DSA Visualizer</h1>
 			<p class="dek">
@@ -112,7 +112,7 @@ reading row, and a controls column. On narrow screens the board comes first.
 			blogTitle="Why My Pathfinding Visualizer Forgot Its Past"
 			blogUrl="/blog/pathfinding-visualizer-forgot-its-past"
 		/>
-	</main>
+	</div>
 </ErrorBoundary>
 
 <style>

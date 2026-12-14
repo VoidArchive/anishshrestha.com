@@ -257,28 +257,6 @@ textarea {
 	margin-bottom: var(--space-4);
 }
 
-/* Code blocks and the copy button inside them */
-.copy-code-button {
-	position: absolute;
-	top: 0.5rem;
-	right: 0.5rem;
-	width: 2rem;
-	height: 2rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: var(--color-paper);
-	color: var(--color-ink);
-	border: 1px solid var(--color-ink);
-	cursor: pointer;
-	z-index: 2;
-}
-.copy-code-button:hover,
-.copy-code-button.copied {
-	color: var(--color-spot-text);
-	border-color: var(--color-spot);
-}
-
 /* Code tokens from mdsvex's highlighter (twinkleplop), on our inks; the rest stay ink */
 .tok.comment {
 	color: var(--color-ink-muted);

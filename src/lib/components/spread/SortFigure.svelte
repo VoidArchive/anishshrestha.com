@@ -12,7 +12,8 @@
 		return Array.from({ length: N }, () => 8 + Math.floor(Math.random() * 92));
 	}
 
-	const initial = fresh();
+	// Deterministic so the server HTML and the hydrated state agree; looks shuffled
+	const initial = Array.from({ length: N }, (_, i) => 8 + ((i * 37) % 92));
 	let values = $state(initial);
 	let steps: AnimationStep[] = SortingAlgorithms.generateSteps(initial, 'QUICK_SORT');
 	let cursor = $state(0);
@@ -44,8 +45,8 @@
 	function tick() {
 		if (cursor >= steps.length) {
 			// shortcut: sorted runs restart from a new shuffle after a beat, no end state UI
-			restart = setTimeout(reshuffle, 1200);
 			pause();
+			restart = setTimeout(reshuffle, 1200);
 			return;
 		}
 		apply(steps[cursor]);
@@ -62,9 +63,12 @@
 		if (timer) clearInterval(timer);
 		timer = null;
 		running = false;
+		if (restart) clearTimeout(restart);
+		restart = null;
 	}
 
 	function reshuffle() {
+		pause();
 		values = fresh();
 		steps = SortingAlgorithms.generateSteps(values, 'QUICK_SORT');
 		cursor = 0;
@@ -77,10 +81,7 @@
 	onMount(() => {
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (autoplay && !reduce) play();
-		return () => {
-			if (restart) clearTimeout(restart);
-			pause();
-		};
+		return pause;
 	});
 </script>
 

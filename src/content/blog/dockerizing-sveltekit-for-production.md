@@ -25,7 +25,7 @@ Start with the basic approach. A first Dockerfile often looks like this:
 
 ```dockerfile
 # The "Don't Do This" Example
-FROM node:20-slim
+FROM node:24-slim
 
 WORKDIR /app
 
@@ -48,7 +48,7 @@ This works, but it has four problems:
 1. The image is massive. It bundles our entire source code, `node_modules` (including `devDependencies` like `vite`, `svelte`, and `@sveltejs/kit`), and build artifacts into the final image, which can easily come to over 1GB.
 2. Shipping your source code and build tools in a production image is a security risk.
 3. Caching is inefficient. A single `COPY . .` command means any file change invalidates the Docker layer cache and forces a full `npm install` on every build.
-4. It runs the wrong server. The `npm run preview` command runs a development server, which is not optimized or secure enough for production traffic.
+4. It runs the wrong server. `npm run preview` starts Vite's preview server. It's there for checking a build on your own machine, and Vite's docs say not to use it in production.
 
 ## The professional approach: multi-stage builds
 
@@ -87,13 +87,13 @@ The first stage in our `Dockerfile` is named `builder`.
 # Dockerfile
 
 # ---- Builder Stage ----
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
 # Copy package files and install dependencies
 COPY package.json package-lock.json ./
-RUN npm install
+RUN npm ci
 
 # Copy the rest of the application source code
 COPY . .
@@ -104,8 +104,8 @@ RUN npm run build
 
 Line by line:
 
-- `FROM node:20-alpine AS builder` starts from a lightweight Alpine Linux Node.js image and names this stage `builder`.
-- `COPY package.json ...` copies only the package files first. Docker caches this layer, so `npm install` only re-runs when our dependencies change and is skipped when we only change a source file.
+- `FROM node:24-alpine AS builder` starts from a lightweight Alpine Linux Node.js image and names this stage `builder`.
+- `COPY package.json ...` copies only the package files first. Docker caches this layer, so `npm ci` only re-runs when our dependencies change and is skipped when we only change a source file.
 - `COPY . .` then copies the rest of our source code.
 - `RUN npm run build` compiles our SvelteKit app. With the static adapter the output goes to the `build/` directory by default.
 
@@ -175,14 +175,14 @@ Here is the complete `Dockerfile`:
 ```dockerfile
 # ---- Builder Stage ----
 # Use a lightweight Node.js image on Alpine Linux
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 # Set the working directory
 WORKDIR /app
 
 # Copy package files and install dependencies to leverage Docker cache
 COPY package.json package-lock.json ./
-RUN npm install
+RUN npm ci
 
 # Copy the rest of the application source code
 COPY . .

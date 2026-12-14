@@ -7,6 +7,8 @@ published: true
 tags: ['design', 'sveltekit', 'portfolio', 'process']
 ---
 
+_Update, 14 December 2026: the site has kept changing since I wrote this. The spot ink is orange now, the fonts are Literata, Besley and Libre Franklin and they load from this domain, and the home page has five figures, starting with NTX. Everything below describes the redesign as it stood on 4 November._
+
 Until last week this site was a dark terminal. Near-black background, coral accent, Fira Code everywhere, a scanline overlay, a `$ whoami` prompt for the profile. I liked it when I built it. It was also what nearly every developer portfolio looks like, and a technical audit of it scored 11 out of 20: muted text that failed contrast on every page, focus rings removed on every button, no `h1` on most routes, Game of Life cells six pixels wide on a phone.
 
 I decided to replace the look rather than patch it.

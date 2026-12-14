@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Seo from '#lib/components/Seo.svelte';
 
 	const titles: Record<number, string> = {
 		404: 'Page not found',
@@ -20,10 +21,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{status} – {title} | anishshrestha.com</title>
-	<meta name="robots" content="noindex, nofollow" />
-</svelte:head>
+<Seo noindex title="{status} – {title} | anishshrestha.com" description={message} />
 
 <main class="page container">
 	<p class="numeral status" aria-hidden="true">{status}</p>
@@ -34,7 +32,11 @@
 		<button class="btn-secondary" type="button" onclick={goBack}>Go back</button>
 	</p>
 	<p class="meta">
-		<a href="mailto:hi@anishshrestha.com?subject=Error%20{status}%20at%20{page.url.pathname}">
+		<a
+			href="mailto:hi@anishshrestha.com?subject={encodeURIComponent(
+				`Error ${status} at ${page.url.pathname}`
+			)}"
+		>
 			Report this
 		</a>
 	</p>

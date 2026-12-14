@@ -124,6 +124,35 @@ for the grid, and the current step as a serif caption.
 		draggingEnd = false;
 	}
 
+	// Enter or Space on a cell: what a tap does, without the drag
+	function activate(x: number, y: number) {
+		if (dsa.mode !== 'PATHFINDING' || dsa.isAnimating) return;
+		const node = dsa.grid[y]?.[x];
+		if (!node) return;
+		if (tool !== 'wall') place(x, y);
+		else if (!node.isStart && !node.isEnd) toggleWall(x, y);
+	}
+
+	// The grid is one Tab stop; arrow keys move focus between cells (roving tabindex)
+	let focusX = $state(0);
+	let focusY = $state(0);
+	const ARROWS: Record<string, [number, number]> = {
+		ArrowLeft: [-1, 0],
+		ArrowRight: [1, 0],
+		ArrowUp: [0, -1],
+		ArrowDown: [0, 1]
+	};
+	function handleCellKeydown(e: KeyboardEvent, x: number, y: number) {
+		const d = ARROWS[e.key];
+		if (!d) return;
+		e.preventDefault();
+		const { width, height } = dsa.gridSize;
+		const nx = Math.min(width - 1, Math.max(0, x + d[0]));
+		const ny = Math.min(height - 1, Math.max(0, y + d[1]));
+		const cells = (e.currentTarget as HTMLElement).parentElement?.children;
+		(cells?.[ny * width + nx] as HTMLElement | undefined)?.focus();
+	}
+
 	// Double-click still works as a shortcut for anyone who knew the old behaviour
 	function handleCellDoubleClick(x: number, y: number) {
 		if (dsa.mode !== 'PATHFINDING' || dsa.isAnimating) return;
@@ -192,7 +221,14 @@ for the grid, and the current step as a serif caption.
 					<button
 						type="button"
 						class="cell cell-{cellState(node)}"
+						tabindex={x === Math.min(focusX, dsa.gridSize.width - 1) &&
+						y === Math.min(focusY, dsa.gridSize.height - 1)
+							? 0
+							: -1}
 						onpointerdown={(e) => handleCellPointerDown(x, y, e)}
+						onclick={(e) => e.detail === 0 && activate(x, y)}
+						onkeydown={(e) => handleCellKeydown(e, x, y)}
+						onfocus={() => ((focusX = x), (focusY = y))}
 						onpointerenter={() => handleCellPointerEnter(x, y)}
 						ondblclick={() => handleCellDoubleClick(x, y)}
 						aria-label="Grid cell at ({x}, {y}) - {describe(node)}"
