@@ -49,7 +49,7 @@ All posts: https://anishshrestha.com/writing
 
 ## Contact
 
-He is open to contract work on payment integrations and NEPSE market data.
+He is open to contract work. He builds web apps from the database to the front end, and already knows his way around payment integrations and NEPSE market data.
 
 - Email: hi@anishshrestha.com
 - GitHub: https://github.com/VoidArchive

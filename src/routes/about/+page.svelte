@@ -57,7 +57,8 @@
 		<h2>Contact</h2>
 		<div class="prose-block">
 			<p>
-				I’m open to contract work on payment integrations and NEPSE market data. Email is the
+				I’m open to contract work. I build web apps from the database to the front end, and I
+				already know my way around payment integrations and NEPSE market data. Email is the
 				fastest way to reach me.
 			</p>
 		</div>
